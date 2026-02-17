@@ -1,0 +1,18 @@
+name: Weekly QuietSignal Digest
+
+on:
+  schedule:
+    # Every Monday at 16:00 UTC = 8:00am Pacific
+    - cron: "0 16 * * 1"
+  workflow_dispatch: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call send_digest
+        run: |
+          curl -sS -X POST "${{ secrets.SEND_DIGEST_URL }}" \
+            -H "Content-Type: application/json" \
+            -H "x-qs-secret: ${{ secrets.QS_SHARED_SECRET }}" \
+            --data '{"test": false}'
